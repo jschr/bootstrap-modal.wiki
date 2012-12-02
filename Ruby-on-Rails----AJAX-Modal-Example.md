@@ -1,4 +1,4 @@
-This utilizes portions of this bootstrap-modal plugin, but also takes advantage of Ruby on Rails built in AJAX functionality. Im definitely now using the plugin to its full potential, so please feel free to edit this with more examples or suggestions.
+This utilizes portions of this bootstrap-modal plugin, but also takes advantage of Ruby on Rails built in AJAX functionality. Im definitely not using the plugin to its full potential, so please feel free to edit this with more examples or suggestions.
 
 In my example I am creating a Twitter-like private messaging system that is only accessible in a modal.
 
