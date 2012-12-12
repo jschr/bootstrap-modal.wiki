@@ -30,6 +30,20 @@ _added modal-body-content to have div i can replace html for. replacing html on 
 </div>
 ```
 
+###_modal.html.haml
+_Haml Alternative_
+```haml
+#ajax-modal.modal.hide.fade{:tabindex => "-1"}
+  .modal-header
+    %button.close{"aria-hidden" => "true", "data-dismiss" => "modal", :type => "button"} &times;
+    %h3.modal-title Campustask
+  .modal-body
+    .modal-body-content
+    .ajax-loader
+  .modal-footer
+    %button.btn{"data-dismiss" => "modal", :type => "button"} Close
+```
+
 ###core.js.coffee
 _i put these in core js file (written in coffee) since modal can be called + used on any page._
 ```coffeescript
