@@ -5,7 +5,7 @@ In my example I am creating a Twitter-like private messaging system that is only
 ###application.html.erb or wherever
 _put a link like this in your view to link to the modal. remote=true is where the rails ajax magic happens_
 ```erb
-<%= link_to "Messages", conversations_path, data: { toggle: "modal", target: "#ajax-modal" }, remote: true %>
+<%= link_to "Messages", conversations_path, data: { toggle: "modal", target: "#ajax-modal" } %>
 
 ...
 
@@ -52,7 +52,10 @@ $('a[data-toggle=modal]').on 'click', ->
   $('.dropdown').removeClass('open')
 # this sets up the ajax loader, and it will stay until the method specific js removes it
 $('a[data-target=#ajax-modal]').on 'click', ->
-  $('.ajax-loader').show()
+   e.preventDefault()
+   e.stopPropagation();
+   $('body').modalmanager('loading');
+   $.rails.handleRemote( $(this) );
 #removes whatever is in the modal body content div upon clicking close/outside modal
 $(document).on 'click', '[data-dismiss=modal], .modal-scrollable', ->
   $('.modal-body-content').empty()
@@ -79,15 +82,18 @@ var title       =   '.modal-title',
     loader      =   '.ajax-loader',
     content     =   '.modal-body-content',
     dataRemote  =   'a[data-remote=true]';
+    toolbar     =   'div.modal-footer';
+    modal       =   '#ajax-modal'
 
 //i set the title through a helper function
 $(title).html('My Messages');
 //hides the modal and shows the ajax content
 $(loader).fadeToggle('fast', function() {
-  $(content).hide().html('<%= j render("index") %>').fadeIn('slow');
+  $(content).hide().html('<%= j render("index") %>');
+  $(modal).modal();
 });
 //brings the loader back up + gets rid of the content when linking to another controller method etc
-$(document).on('click', dataRemote, function(){
+$(content).on('click', dataRemote, function(){
   $(content).fadeOut('slow', function() {
     $(content).empty();
     $(loader).fadeIn('slow');
