@@ -81,9 +81,9 @@ _this will take care of the js + render an index partial with the relevant html_
 var title       =   '.modal-title',
     loader      =   '.ajax-loader',
     content     =   '.modal-body-content',
-    dataRemote  =   'a[data-remote=true]';
-    toolbar     =   'div.modal-footer';
-    modal       =   '#ajax-modal'
+    dataRemote  =   'a[data-remote=true]',
+    toolbar     =   'div.modal-footer',
+    modal       =   '#ajax-modal';
 
 //i set the title through a helper function
 $(title).html('My Messages');
