@@ -51,7 +51,7 @@ _i put these in core js file (written in coffee) since modal can be called + use
 $('a[data-toggle=modal]').on 'click', ->
   $('.dropdown').removeClass('open')
 # this sets up the ajax loader, and it will stay until the method specific js removes it
-$('a[data-target=#ajax-modal]').on 'click', ->
+$('a[data-target=#ajax-modal]').on 'click', (e)->
    e.preventDefault()
    e.stopPropagation();
    $('body').modalmanager('loading');
