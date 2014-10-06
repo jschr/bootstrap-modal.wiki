@@ -40,6 +40,7 @@ _Haml Alternative_
   .modal-body
     .modal-body-content
     .ajax-loader
+        loading....
   .modal-footer
     %button.btn{"data-dismiss" => "modal", :type => "button"} Close
 ```
@@ -89,7 +90,8 @@ var title       =   '.modal-title',
 $(title).html('My Messages');
 //hides the modal and shows the ajax content
 $(loader).fadeToggle('fast', function() {
-  $(content).hide().html('<%= j render("index") %>');
+  $(loader).fadeOut('slow');
+  $(content).html('<%= j render("index") %>');
   $(modal).modal();
 });
 //brings the loader back up + gets rid of the content when linking to another controller method etc
